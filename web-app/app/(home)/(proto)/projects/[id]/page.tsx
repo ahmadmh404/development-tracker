@@ -1,0 +1,151 @@
+import { Suspense } from "react";
+import { Plus, Lightbulb } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AppBreadcrumb } from "@/components/app-breadcrumb";
+import { FeatureList } from "@/components/features/feature-list";
+import { DecisionCard } from "@/components/decisions/decision-card";
+import { FeatureDialog } from "@/components/features/feature-dialog";
+import { EditableTitle } from "@/components/editable-title";
+import {
+  ProjectPageLoading,
+  FeatureListLoading,
+  DecisionListLoading,
+} from "@/components/loading";
+import { EmptyState } from "@/components/empty-state";
+import { ErrorState } from "@/components/error-state";
+import ProjectStatusSwitcher from "@/components/projects/project-status-switcher";
+import {
+  getDecisionsByProjectId,
+  getFeaturesByProjectId,
+  getProjectById,
+} from "@/lib/db/queries";
+
+interface ProjectPageProps {
+  params: {
+    id: string;
+  };
+}
+
+export default function ProjectDetailPage(props: ProjectPageProps) {
+  return (
+    <Suspense fallback={<ProjectPageLoading />}>
+      <SuspendedPage {...props} />
+    </Suspense>
+  );
+}
+
+async function SuspendedPage(props: ProjectPageProps) {
+  const { id } = await props.params;
+  const project = await getProjectById(id);
+
+  if (!project) {
+    return (
+      <div className="container mx-auto p-6 md:p-8">
+        <ErrorState
+          title="Project not found"
+          message="The project you're looking for doesn't exist or has been deleted."
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto space-y-6 p-6 md:p-8">
+      {/* Breadcrumb */}
+      <AppBreadcrumb
+        items={[{ label: "Dashboard", href: "/" }, { label: project.name }]}
+      />
+
+      {/* Project Header */}
+      <div className="space-y-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex-1 space-y-2">
+            <EditableTitle id={id} value={project.name} mode="project" />
+            <p className="text-pretty text-muted-foreground">
+              {project.description}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <ProjectStatusSwitcher
+              projectId={project.id}
+              status={project.status}
+            />
+          </div>
+        </div>
+
+        {/* Tech Stack */}
+        <div className="flex flex-wrap gap-2">
+          {project.techStack.map((tech) => (
+            <Badge key={tech} variant="secondary">
+              {tech}
+            </Badge>
+          ))}
+        </div>
+      </div>
+
+      {/* Tabs for Features and Decisions */}
+      <Tabs defaultValue="features" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="features">Features</TabsTrigger>
+          <TabsTrigger value="decisions">Recent Decisions</TabsTrigger>
+        </TabsList>
+
+        <Suspense fallback={<FeatureListLoading />}>
+          <ProjectFeatures projectId={id} />
+        </Suspense>
+
+        <Suspense fallback={<DecisionListLoading />}>
+          <ProjectDecisions projectId={project.id} />
+        </Suspense>
+      </Tabs>
+    </div>
+  );
+}
+
+async function ProjectFeatures({ projectId }: { projectId: string }) {
+  const features = await getFeaturesByProjectId(projectId);
+
+  return (
+    <TabsContent value="features" className="space-y-4">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-muted-foreground">
+          {features.length} features in total
+        </p>
+
+        <FeatureDialog projectId={projectId}>
+          <Button>
+            <Plus className="mr-2 h-4 w-4" />
+            Add Feature
+          </Button>
+        </FeatureDialog>
+      </div>
+
+      <FeatureList features={features} projectId={projectId} />
+    </TabsContent>
+  );
+}
+
+async function ProjectDecisions({ projectId }: { projectId: string }) {
+  const projectDecisions = await getDecisionsByProjectId(projectId);
+
+  return (
+    <TabsContent value="decisions" className="space-y-4">
+      {projectDecisions.length === 0 ? (
+        <EmptyState
+          icon={Lightbulb}
+          title="No decisions yet"
+          description="Decisions made during development will appear here."
+        />
+      ) : (
+        <div className="space-y-4">
+          {projectDecisions.map((decision) => (
+            <DecisionCard key={decision.id} decision={decision} />
+          ))}
+        </div>
+      )}
+    </TabsContent>
+  );
+}

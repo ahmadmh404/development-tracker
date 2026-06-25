@@ -1,0 +1,213 @@
+"use client";
+
+import { ReactNode, useState, useTransition } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Form } from "@/components/ui/form";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
+import { Loader2 } from "lucide-react";
+import type { Project } from "@/types";
+import {
+  projectFormSchema,
+  projectStatuses,
+  type ProjectFormInput,
+  transformProjectFormToData,
+  transformProjectDataToForm,
+} from "@/lib/validations";
+import { apiPost, apiPatch, ApiClientError } from "@/lib/api-client";
+import { formatProjectStatus } from "@/lib/formatters";
+
+interface ProjectDialogProps {
+  children: ReactNode;
+  project?: Omit<Project, "createdAt">;
+  mode?: "create" | "edit";
+  onSuccess?: () => void;
+}
+
+export function ProjectDialog({
+  children,
+  project,
+  mode,
+  onSuccess,
+}: ProjectDialogProps) {
+  const isEdit = mode === "edit" || !!project;
+  const [isPending, startTransition] = useTransition();
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+
+  const form = useForm<ProjectFormInput>({
+    resolver: zodResolver(projectFormSchema),
+    defaultValues: project
+      ? transformProjectDataToForm(project)
+      : {
+          name: "",
+          description: "",
+          status: "planning",
+          techStack: "",
+        },
+  });
+
+  function onSubmit(data: ProjectFormInput) {
+    startTransition(async () => {
+      try {
+        const formData = transformProjectFormToData(data);
+        if (isEdit && project) {
+          await apiPatch(`/api/projects/${project.id}`, formData);
+          toast.success("Project updated");
+        } else {
+          await apiPost("/api/projects", formData);
+          toast.success("Project created");
+        }
+        router.refresh();
+        setOpen(false);
+        form.reset();
+        onSuccess?.();
+      } catch (error) {
+        if (error instanceof ApiClientError) {
+          toast.error(error.message);
+        } else {
+          toast.error("An unexpected error occurred");
+        }
+      }
+    });
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>
+            {isEdit ? "Edit Project" : "Create New Project"}
+          </DialogTitle>
+          <DialogDescription>
+            {isEdit
+              ? "Update your project details"
+              : "Add a new project to track features and progress"}
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <Controller
+              name="name"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Project Name</FieldLabel>
+                  <Input
+                    {...field}
+                    placeholder="e.g., E-Commerce Platform"
+                    className={fieldState.invalid ? "border-destructive" : ""}
+                  />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="description"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Description</FieldLabel>
+                  <Textarea
+                    {...field}
+                    placeholder="Describe your project..."
+                    rows={3}
+                    className={fieldState.invalid ? "border-destructive" : ""}
+                  />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="status"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Status</FieldLabel>
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger
+                      className={
+                        fieldState.invalid ? "border-destructive" : ""
+                      }>
+                      <SelectValue placeholder="Select status">
+                        {formatProjectStatus(field.value)}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {projectStatuses.map((status) => (
+                        <SelectItem key={status} value={status}>
+                          {formatProjectStatus(status)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="techStack"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Tech Stack</FieldLabel>
+                  <Input
+                    {...field}
+                    placeholder="e.g., React, Node.js, PostgreSQL (comma-separated)"
+                    className={fieldState.invalid ? "border-destructive" : ""}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Separate multiple technologies with commas
+                  </p>
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
+
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button type="button" variant="outline">
+                  Cancel
+                </Button>
+              </DialogClose>
+              <Button type="submit" disabled={isPending}>
+                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isEdit ? "Save Changes" : "Create Project"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -1,0 +1,100 @@
+"use server";
+
+import { db } from "@/lib/db";
+import { projects } from "@/lib/db/schema";
+
+import { eq } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
+import { projectSchema, type ProjectFormData } from "@/lib/validations";
+import { getProjectById } from "@/lib/db/queries/projects";
+import { redirect } from "next/navigation";
+
+// ═══════════════════════════════════════════════════════════════
+// WRITE OPERATIONS
+// ═══════════════════════════════════════════════════════════════
+
+export async function createProject(data: ProjectFormData) {
+  const validated = projectSchema.parse(data);
+
+  const [project] = await db
+    .insert(projects)
+    .values({
+      ...validated,
+      status: validated.status ?? "planning",
+      techStack: validated.techStack ?? [],
+    })
+    .returning();
+
+  revalidateTag("projects", "max");
+  return project;
+}
+
+export async function updateProject(
+  id: string,
+  data: Partial<ProjectFormData>,
+) {
+  const existingProject = await getProjectById(id);
+  if (existingProject == null) return { error: "Project not found" };
+
+  const [project] = await db
+    .update(projects)
+    .set({
+      ...data,
+      lastUpdated: new Date(),
+    })
+    .where(eq(projects.id, id))
+    .returning();
+
+  revalidateTag("projects", "max");
+  revalidateTag(`project-${id}`, "max");
+
+  return { error: null };
+}
+
+export async function deleteProject(id: string) {
+  const existingProject = await getProjectById(id);
+  if (existingProject == null) return { error: "Project not found" };
+
+  await db.delete(projects).where(eq(projects.id, id));
+  revalidateTag("projects", "max");
+  revalidateTag(`project-${id}`, "max");
+
+  redirect("/");
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HELPER FUNCTIONS (matching mockData pattern)
+// ═══════════════════════════════════════════════════════════════
+
+export async function calculateProgress(projectId: string): Promise<number> {
+  const project = await getProjectById(projectId);
+  if (!project) return 0;
+
+  const allTasks = project.features.flatMap((f) => f.tasks);
+  if (allTasks.length === 0) return 0;
+
+  const completedTasks = allTasks.filter(
+    (t) => t.status === "completed",
+  ).length;
+  return Math.round((completedTasks / allTasks.length) * 100);
+}
+
+// edit project title
+export async function editProjectName(id: string, name: string) {
+  const existingProject = await getProjectById(id);
+  if (existingProject == null) return { error: "Project not found" };
+
+  await db
+    .update(projects)
+    .set({
+      name,
+      lastUpdated: new Date(),
+    })
+    .where(eq(projects.id, id))
+    .returning();
+
+  revalidateTag("projects", "max");
+  revalidateTag(`project-${id}`, "max");
+
+  return { error: null };
+}
