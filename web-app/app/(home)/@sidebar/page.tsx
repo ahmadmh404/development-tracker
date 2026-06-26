@@ -51,6 +51,8 @@ async function ProjectsList() {
     return <SidebarProjectsEmpty />;
   }
 
+  console.log("where am I? ");
+
   return (
     <SidebarMenu>
       {projects.map((project) => (
