@@ -15,7 +15,7 @@ import {
   priorities,
   projectStatuses,
   taskStatuses,
-} from "../validations";
+} from "@/lib/validations";
 
 // ═══════════════════════════════════════════════════════════════
 // ENUMS

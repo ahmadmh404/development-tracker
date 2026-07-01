@@ -9,14 +9,14 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { decisionSchema } from "@/lib/validations/decision";
-import { decisions, projects } from "@/lib/db/schema";
+import { decisions, projects } from "@//db/schema";
 import { eq } from "drizzle-orm";
 import { ApiError, handleApiError } from "@/app/api/lib/errors";
 import { parseBody } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";
-import { getDecisionById } from "@/lib/db/queries";
+import { getDecisionById } from "@//db/queries";
 import { revalidateTag } from "next/cache";
-import { db } from "@/lib/db";
+import { db } from "@//db";
 
 /**
  * GET /api/decisions/[id]

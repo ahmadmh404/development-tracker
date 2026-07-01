@@ -6,10 +6,10 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { features, projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { features, projects } from "@//db/schema";
 import { sql, desc } from "drizzle-orm";
-import type { Project, Feature } from "@/lib/db/schema";
+import type { Project, Feature } from "@//db/schema";
 import { handleApiError } from "@/app/api/lib/errors";
 import { parseQuery } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";

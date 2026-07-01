@@ -1,7 +1,12 @@
 import "dotenv/config";
 import { db } from "./index";
-import { features, projects, tasks, decisions } from "@/lib/db/schema";
-import { mockProjects, mockFeatures, mockTasks, mockDecisions } from "../mockData";
+import { features, projects, tasks, decisions } from "@//db/schema";
+import {
+  mockProjects,
+  mockFeatures,
+  mockTasks,
+  mockDecisions,
+} from "../mockData";
 
 async function seed() {
   console.log("🌱 Seeding database...");

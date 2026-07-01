@@ -7,8 +7,8 @@
  * DELETE /api/projects/[id] - Delete a project
  */
 
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { projects } from "@//db/schema";
 
 import { NextRequest, NextResponse } from "next/server";
 import { projectSchema } from "@/lib/validations/project";
@@ -16,7 +16,7 @@ import { eq } from "drizzle-orm";
 import { ApiError, handleApiError } from "@/app/api/lib/errors";
 import { parseBody } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";
-import { getProjectById } from "@/lib/db/queries";
+import { getProjectById } from "@//db/queries";
 import { revalidateTag } from "next/cache";
 
 /**

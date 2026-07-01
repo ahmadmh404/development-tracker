@@ -3,7 +3,7 @@ import {
   type NewFeature,
   type NewTask,
   type NewDecision,
-} from "./db/schema";
+} from "@/db/schema";
 
 export const mockProjects: NewProject[] = [
   {

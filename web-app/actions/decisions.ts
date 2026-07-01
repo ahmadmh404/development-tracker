@@ -1,12 +1,12 @@
 "use server";
 
-import { db } from "@/lib/db";
+import { db } from "@//db";
 import { eq } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { decisionSchema, type DecisionFormData } from "@/lib/validations";
-import { decisions, projects } from "@/lib/db/schema";
-import { getDecisionById } from "@/lib/db/queries/decisions";
-import { getFeatureById } from "@/lib/db/queries/features";
+import { decisions, projects } from "@//db/schema";
+import { getDecisionById } from "@//db/queries/decisions";
+import { getFeatureById } from "@//db/queries/features";
 
 // ═══════════════════════════════════════════════════════════════
 // WRITE OPERATIONS

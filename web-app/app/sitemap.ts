@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
-import { getProjects } from "@/lib/db/queries/projects";
-import { getFeatures } from "@/lib/db/queries/features";
+import { getProjects } from "@//db/queries/projects";
+import { getFeatures } from "@//db/queries/features";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();

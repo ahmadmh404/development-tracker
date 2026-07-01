@@ -5,8 +5,8 @@
  * POST /api/features/[featureId]/tasks - Create a new task
  */
 
-import { db } from "@/lib/db";
-import { tasks, features, projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { tasks, features, projects } from "@//db/schema";
 
 import { NextRequest, NextResponse } from "next/server";
 import { taskSchema } from "@/lib/validations/task";

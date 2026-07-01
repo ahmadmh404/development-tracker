@@ -1,10 +1,10 @@
 "use server";
 
-import { db } from "@/lib/db";
-import { features, projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { features, projects } from "@//db/schema";
 
 import { sql, desc } from "drizzle-orm";
-import type { Project, Feature } from "@/lib/db/schema";
+import type { Project, Feature } from "@//db/schema";
 import { MIN_SEARCH_LENGTH, SEARCH_MAX_RESULTS } from "@/lib/constants";
 
 // Type for feature with project info

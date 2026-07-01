@@ -18,3 +18,7 @@ export const FEATURE_SECTIONS = [
   { label: "Tasks", value: "tasks", icon: ListTodo },
   { label: "Decisions", value: "decisions", icon: Gavel },
 ];
+
+export const DEFAULT_CALLBACK_URL = "http://localhost:3000";
+
+export const USER_AVATAR_PLACEHOLDER = "/user-placeholder.svg";

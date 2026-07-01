@@ -12,7 +12,7 @@
 
 ### Authentication & Users
 
-- Implement authentication (Clerk, NextAuth.js, or Supabase Auth recommended)
+- Implement authentication (Clerk, NextAuth.js, or Supabase Auth recommended) ✅
 - User profiles and account settings
 - Password reset / magic links
 

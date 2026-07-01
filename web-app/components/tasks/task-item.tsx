@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { Task } from "@/lib/db/schema";
+import { Task } from "@//db/schema";
 import { TaskDialog } from "../tasks/task-dialog";
 import { DeleteDialog } from "../delete-dialog";
 import { apiCall } from "@/lib/api-client";

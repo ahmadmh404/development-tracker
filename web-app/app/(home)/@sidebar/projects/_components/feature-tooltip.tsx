@@ -1,4 +1,4 @@
-import { Feature } from "@/lib/db/schema";
+import { Feature } from "@//db/schema";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { CheckCircle2, Clock } from "lucide-react";

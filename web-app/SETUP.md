@@ -293,7 +293,7 @@ Drizzle Studio is a GUI for your database. To use it:
 
 - Explore the [FEATURE_PREVIEW.md](FEATURE_PREVIEW.md) to learn about all available features
 - Customize the application by modifying components in the `components/` directory
-- Add new features by extending the database schema in `lib/db/schema.ts`
+- Add new features by extending the database schema in `/db/schema.ts`
 
 ## Production Deployment
 

@@ -1,12 +1,12 @@
 "use server";
 
-import { db } from "@/lib/db";
-import { features, projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { features, projects } from "@//db/schema";
 import { eq } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { featureSchema, type FeatureFormData } from "@/lib/validations";
-import { getProjectById } from "@/lib/db/queries/projects";
-import { getFeatureById } from "@/lib/db/queries/features";
+import { getProjectById } from "@//db/queries/projects";
+import { getFeatureById } from "@//db/queries/features";
 import { redirect } from "next/navigation";
 
 export async function getFeaturesByProjectId(projectId: string) {

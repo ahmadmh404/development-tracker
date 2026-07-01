@@ -20,7 +20,7 @@ import {
   getDecisionsByProjectId,
   getFeaturesByProjectId,
   getProjectById,
-} from "@/lib/db/queries";
+} from "@//db/queries";
 
 interface ProjectPageProps {
   params: {

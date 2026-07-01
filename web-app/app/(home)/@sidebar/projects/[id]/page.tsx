@@ -8,7 +8,7 @@ import {
   SidebarMenuSkeleton,
 } from "@/components/ui/sidebar";
 import { SidebarErrorBoundary } from "@/components/error-boundary";
-import { getFeaturesByProjectId } from "@/lib/db/queries";
+import { getFeaturesByProjectId } from "@//db/queries";
 import { FeatureSidebarItem } from "../_components/feature-sidebar-item";
 
 interface SingleProjectSidebarPageProps {

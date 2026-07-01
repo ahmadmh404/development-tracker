@@ -1,7 +1,7 @@
 "use server";
 
 import { cacheTag } from "next/cache";
-import { db } from "@/lib/db";
+import { db } from "@//db";
 import {
   Decision,
   Feature,
@@ -9,7 +9,7 @@ import {
   Project,
   Task,
   tasks,
-} from "@/lib/db/schema";
+} from "@//db/schema";
 import { eq } from "drizzle-orm";
 
 /**
