@@ -3,7 +3,7 @@
 import { useState, useEffect, useTransition } from "react";
 import { FolderKanban, Layers, SearchXIcon } from "lucide-react";
 import { apiGet } from "@/lib/api-client";
-import type { Project, Feature } from "@/lib/db/schema";
+import type { Project, Feature } from "@//db/schema";
 import { SearchResultItem } from "./search-result-item";
 import { SearchSection } from "./search-section";
 import {

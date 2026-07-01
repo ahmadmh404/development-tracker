@@ -1,5 +1,5 @@
 import { Priority, ProjectStatus, TaskStatus } from "@/types";
-import { tasks as tasksTable } from "./db/schema";
+import { tasks as tasksTable } from "@/db/schema";
 
 // Helper function to calculate progress percentage
 export function calculateProgress(

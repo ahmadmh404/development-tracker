@@ -5,7 +5,7 @@ import {
   taskStatuses,
 } from "./lib/validations";
 
-import { Task, Decision, Feature, Project } from "./lib/db/schema";
+import { Task, Decision, Feature, Project } from ".//db/schema";
 import { KanbanItemProps } from "./components/kibo-ui/kanban";
 
 export type TaskStatus = (typeof taskStatuses)[number];

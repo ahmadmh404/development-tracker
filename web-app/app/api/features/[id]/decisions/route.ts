@@ -5,8 +5,8 @@
  * POST /api/features/[featureId]/decisions - Create a new decision
  */
 
-import { db } from "@/lib/db";
-import { decisions, features, projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { decisions, features, projects } from "@//db/schema";
 
 import { NextRequest, NextResponse } from "next/server";
 import { decisionSchema } from "@/lib/validations/decision";

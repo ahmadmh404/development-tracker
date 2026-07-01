@@ -5,8 +5,8 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { projects } from "@//db/schema";
 import { eq } from "drizzle-orm";
 import { handleApiError } from "@/app/api/lib/errors";
 import type { ApiResponse } from "@/app/api/lib/types";

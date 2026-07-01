@@ -6,10 +6,10 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { projects } from "@//db/schema";
 import { sql, desc } from "drizzle-orm";
-import type { Project } from "@/lib/db/schema";
+import type { Project } from "@//db/schema";
 import { handleApiError } from "@/app/api/lib/errors";
 import { parseQuery } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";
@@ -30,10 +30,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
     // Return empty array if query is too short (not an error)
     if (query.length < MIN_SEARCH_LENGTH) {
-      return NextResponse.json(
-        { data: [] } satisfies ApiResponse<Project[]>,
-        { status: 200 },
-      );
+      return NextResponse.json({ data: [] } satisfies ApiResponse<Project[]>, {
+        status: 200,
+      });
     }
 
     // Search projects by name with ILIKE for case-insensitive matching

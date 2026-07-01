@@ -3,7 +3,7 @@ import { Clock } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Feature, Project, Task } from "@/lib/db/schema";
+import { Feature, Project, Task } from "@//db/schema";
 import { ProjectActionsDropdown } from "./project-actions-dropdown";
 import { projectIndicatorStyles } from "@/lib/data/projects";
 

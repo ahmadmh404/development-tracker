@@ -5,8 +5,8 @@
  * PATCH /api/features/[id]/name - Update feature name only
  */
 
-import { db } from "@/lib/db";
-import { features } from "@/lib/db/schema";
+import { db } from "@//db";
+import { features } from "@//db/schema";
 
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -14,7 +14,7 @@ import { eq } from "drizzle-orm";
 import { ApiError, handleApiError } from "@/app/api/lib/errors";
 import { parseBody } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";
-import { getFeatureById } from "@/lib/db/queries";
+import { getFeatureById } from "@//db/queries";
 import { revalidateTag } from "next/cache";
 
 // Schema for name-only update

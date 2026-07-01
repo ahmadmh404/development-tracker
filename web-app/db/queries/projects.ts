@@ -1,8 +1,9 @@
 "use server";
 
 import { cacheTag } from "next/cache";
-import { db } from "@/lib/db";
-import { Feature, Project, projects, Task } from "@/lib/db/schema";
+
+import { db } from "@/db";
+import { Feature, Project, projects, Task } from "@/db/schema";
 
 import { desc, eq } from "drizzle-orm";
 

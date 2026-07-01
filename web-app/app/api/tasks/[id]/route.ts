@@ -7,8 +7,8 @@
  * DELETE /api/tasks/[id] - Delete a task
  */
 
-import { db } from "@/lib/db";
-import { tasks, projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { tasks, projects } from "@//db/schema";
 
 import { NextRequest, NextResponse } from "next/server";
 import { taskSchema } from "@/lib/validations/task";
@@ -16,7 +16,7 @@ import { eq } from "drizzle-orm";
 import { ApiError, handleApiError } from "@/app/api/lib/errors";
 import { parseBody } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";
-import { getTaskById } from "@/lib/db/queries";
+import { getTaskById } from "@//db/queries";
 import { revalidateTag } from "next/cache";
 
 /**

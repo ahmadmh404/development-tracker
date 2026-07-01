@@ -3,13 +3,7 @@ import { Plus, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AppBreadcrumb } from "@/components/app-breadcrumb";
-import { TaskItem } from "@/components/tasks/task-item";
 import { DecisionCard } from "@/components/decisions/decision-card";
-import {
-  ResizablePanelGroup,
-  ResizablePanel,
-  ResizableHandle,
-} from "@/components/ui/resizable";
 import { TaskDialog } from "@/components/tasks/task-dialog";
 import { DecisionDialog } from "@/components/decisions/decision-dialog";
 import { EditableTitle } from "@/components/editable-title";
@@ -23,7 +17,7 @@ import {
   getDecisionsByFeatureId,
   getFeatureById,
   getTasksByFeatureId,
-} from "@/lib/db/queries";
+} from "@//db/queries";
 import { FeatureKanbanBoard } from "@/components/tasks/feature-kanban-board";
 
 interface FeaturePageProps {

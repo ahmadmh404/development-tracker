@@ -1,6 +1,6 @@
 "use client";
 
-import { Project } from "@/lib/db/schema";
+import { Project } from "@//db/schema";
 import { cn } from "@/lib/utils";
 import { SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
@@ -23,8 +23,7 @@ export function ProjectSidebarItem({
       <SidebarMenuButton
         asChild
         isActive={isCurrentRoute}
-        tooltip={project.name}
-      >
+        tooltip={project.name}>
         <Link href={`/projects/${project.id}`}>
           <StatusIndicator status={project.status} />
           <span className="truncate">{project.name}</span>

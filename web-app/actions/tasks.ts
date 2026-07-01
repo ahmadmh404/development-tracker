@@ -1,11 +1,11 @@
 "use server";
 
-import { db } from "@/lib/db";
-import { features, projects, tasks } from "@/lib/db/schema";
+import { db } from "@//db";
+import { features, projects, tasks } from "@//db/schema";
 import { eq } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { taskSchema, type TaskFormData } from "@/lib/validations";
-import { getTaskById } from "@/lib/db/queries/tasks";
+import { getTaskById } from "@//db/queries/tasks";
 
 // ═══════════════════════════════════════════════════════════════
 // WRITE OPERATIONS

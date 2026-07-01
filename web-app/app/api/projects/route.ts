@@ -6,15 +6,15 @@
  * POST /api/projects - Create a new project
  */
 
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { projects } from "@//db/schema";
 
 import { NextRequest, NextResponse } from "next/server";
 import { projectSchema } from "@/lib/validations/project";
 import { handleApiError } from "@/app/api/lib/errors";
 import { parseBody } from "@/app/api/lib/handlers";
 import type { ApiResponse } from "@/app/api/lib/types";
-import { getProjects } from "@/lib/db/queries";
+import { getProjects } from "@//db/queries";
 import { revalidateTag } from "next/cache";
 
 /**

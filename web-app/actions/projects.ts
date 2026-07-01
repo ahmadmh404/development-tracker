@@ -1,12 +1,12 @@
 "use server";
 
-import { db } from "@/lib/db";
-import { projects } from "@/lib/db/schema";
+import { db } from "@//db";
+import { projects } from "@//db/schema";
 
 import { eq } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
 import { projectSchema, type ProjectFormData } from "@/lib/validations";
-import { getProjectById } from "@/lib/db/queries/projects";
+import { getProjectById } from "@//db/queries/projects";
 import { redirect } from "next/navigation";
 
 // ═══════════════════════════════════════════════════════════════

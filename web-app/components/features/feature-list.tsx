@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Feature, tasks } from "@/lib/db/schema";
+import { Feature, tasks } from "@//db/schema";
 import { EmptyState } from "@/components/empty-state";
 import { FeatureDialog } from "../features/feature-dialog";
 import { DeleteDialog } from "../delete-dialog";
@@ -67,8 +67,7 @@ export function FeatureList({ features, projectId }: FeatureListProps) {
                 <TableCell>
                   <Link
                     href={`/projects/${projectId}/features/${feature.id}`}
-                    className="font-medium hover:underline"
-                  >
+                    className="font-medium hover:underline">
                     {feature.name}
                   </Link>
                   <p className="text-sm text-muted-foreground">
@@ -81,8 +80,7 @@ export function FeatureList({ features, projectId }: FeatureListProps) {
                     className={cn(
                       priorityColors[feature.priority].text,
                       priorityColors[feature.priority].bg,
-                    )}
-                  >
+                    )}>
                     {feature.priority}
                   </Badge>
                 </TableCell>
@@ -112,13 +110,11 @@ export function FeatureList({ features, projectId }: FeatureListProps) {
                         apiCall(`/api/features/${feature.id}`, {
                           method: "DELETE",
                         })
-                      }
-                    >
+                      }>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 text-destructive"
-                      >
+                        className="h-8 w-8 text-destructive">
                         <Trash2 className="h-4 w-4" />
                         <span className="sr-only">Delete feature</span>
                       </Button>

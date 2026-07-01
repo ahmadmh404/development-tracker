@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/card";
 import { ProjectSummary } from "@/components/projects/project-summary";
 import { ProjectDialog } from "@/components/projects/project-dialog";
-import { db } from "@/lib/db";
+import { db } from "@//db";
 import { cacheTag } from "next/cache";
 import {
   DashboardStatsLoading,
@@ -26,7 +26,7 @@ import {
   ProjectsSummaryListLoading,
 } from "@/components/loading";
 import { EmptyState } from "@/components/empty-state";
-import { getProjects } from "@/lib/db/queries";
+import { getProjects } from "@//db/queries";
 
 export default function DashboardPage() {
   return (

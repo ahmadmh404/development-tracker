@@ -15,7 +15,7 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
-import { Decision } from "@/lib/db/schema";
+import { Decision } from "@//db/schema";
 import { DecisionDialog } from "../decisions/decision-dialog";
 import { DeleteDialog } from "../delete-dialog";
 import { Button } from "@/components/ui/button";
@@ -116,8 +116,7 @@ function DecisionActionsDropdown({
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
-        >
+          className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
           <MoreVertical className="h-4 w-4" />
           <span className="sr-only">Actions</span>
         </Button>
@@ -134,12 +133,10 @@ function DecisionActionsDropdown({
           description="This action cannot be undone."
           onConfirm={() =>
             apiCall(`/api/decisions/${decision.id}`, { method: "DELETE" })
-          }
-        >
+          }>
           <DropdownMenuItem
             onSelect={(e) => e.preventDefault()}
-            variant="destructive"
-          >
+            variant="destructive">
             <Trash2 className="mr-2 h-4 w-4" /> Delete
           </DropdownMenuItem>
         </DeleteDialog>

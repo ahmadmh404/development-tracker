@@ -10,7 +10,7 @@ import {
 import { Suspense } from "react";
 import { SidebarProjectsEmpty } from "@/components/projects/sidebar-projects-empty";
 import { ProjectSidebarItem } from "@/components/projects/project-sidebar-item";
-import { getActiveProject, getProjects } from "@/lib/db/queries/projects";
+import { getActiveProject, getProjects } from "@/db/queries/projects";
 
 export default function DashboardSidebar() {
   return (
@@ -45,13 +45,9 @@ async function ProjectsList() {
     getActiveProject(),
   ]);
 
-  console.log("projects: ", { projects });
-
   if (projects.length === 0) {
     return <SidebarProjectsEmpty />;
   }
-
-  console.log("where am I? ");
 
   return (
     <SidebarMenu>

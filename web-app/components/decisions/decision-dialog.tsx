@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -12,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Form } from "../ui/form";
 import type { Decision } from "@/types";
 import {
   DecisionFormInput,
@@ -20,14 +22,13 @@ import {
   transformDecisionFormToData,
 } from "@/lib/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-import { Form } from "../ui/form";
 import { apiCall } from "@/lib/api-client";
+import { ScrollArea } from "../ui/scroll-area";
+import { Field, FieldDescription, FieldError, FieldLabel } from "../ui/field";
+
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-import { Field, FieldDescription, FieldError, FieldLabel } from "../ui/field";
-import { ScrollArea } from "../ui/scroll-area";
-import { DialogClose } from "@radix-ui/react-dialog";
+import { Controller, useForm } from "react-hook-form";
 
 interface DecisionDialogProps {
   featureId: string;

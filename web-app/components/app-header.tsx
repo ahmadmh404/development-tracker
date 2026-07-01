@@ -30,16 +30,14 @@ async function AppHeaderSuspense() {
         <SearchInput />
         <ThemeToggle />
 
-        {session?.user == null ? (
+        {!session?.user ? (
           <Button
             variant={"outline"}
             className="bg-foreground! text-background! hover:bg-background! hover:text-foreground!">
             <Link href={`/sign-in`}>Sign In</Link>
           </Button>
         ) : (
-          <UserButton
-            user={{ ...session.user, image: session.user.image ?? "" }}
-          />
+          <UserButton user={session.user} />
         )}
       </div>
     </header>

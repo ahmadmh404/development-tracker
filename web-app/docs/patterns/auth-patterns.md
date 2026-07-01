@@ -44,7 +44,7 @@ export const { POST, GET } = toNextJsHandler(auth);
 
 ### ⚙️ Dependencies & Constraints
 
-- **Imports:** `@/lib/db` (internal Drizzle instance), `better-auth/minimal`, `better-auth/adapters/drizzle`, `better-auth/next-js`
+- **Imports:** `@//db` (internal Drizzle instance), `better-auth/minimal`, `better-auth/adapters/drizzle`, `better-auth/next-js`
 - **Environment Variables:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `DATABASE_URL`
 - **Database:** Requires Drizzle ORM with PostgreSQL schema including `users`, `sessions`, `accounts`, `verification_tokens` tables
 - **Next.js Features:** App Router Route Handlers (`route.ts`), Edge Runtime compatible via `better-auth/next-js`

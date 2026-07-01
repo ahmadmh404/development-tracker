@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactNode, useState, useTransition } from "react";
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -39,6 +38,7 @@ import {
 import { apiPost, apiPatch, ApiClientError } from "@/lib/api-client";
 import { Feature } from "@/types";
 import { formatPriority } from "@/lib/formatters";
+import { Controller, useForm } from "react-hook-form";
 
 interface FeatureDialogProps {
   children: ReactNode;
